@@ -2,22 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#070c16">
+  <meta name="theme-color" content="#070707">
+  <meta name="description" content="DeepDeep — a private local AI assistant that runs entirely on this computer.">
   <title>DeepDeep — private local AI</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
+  <a class="skip-link" href="#input">Skip to message composer</a>
+
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-logo" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
-      <circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".65"/>
-      <circle cx="16" cy="16" r="3.4" fill="currentColor"/>
+      <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".38"/>
+      <path d="M16 7.2L24.8 16L16 24.8L7.2 16Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".85"/>
+      <circle cx="16" cy="16" r="2.7" fill="currentColor"/>
     </symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.5 11.5l-8.2 8.2a5.2 5.2 0 01-7.4-7.4l8.5-8.5a3.5 3.5 0 015 5l-8.4 8.4a1.8 1.8 0 01-2.6-2.6l7.7-7.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6.5 7l.8 12.2a1.5 1.5 0 001.5 1.3h6.4a1.5 1.5 0 001.5-1.3L18.5 7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.5 8.7a2 2 0 000-2.8l-1.4-1.4a2 2 0 00-2.8 0L4 15.8V20zM13.8 6.2l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -29,6 +32,8 @@
     <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 01-1.5 1.5h-9.5A1.5 1.5 0 015.5 20V5A1.5 1.5 0 017 3.5zM14 3.5V8h4.5M8.5 12.5h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.4L19.5 10l-5.6 1.6L12 17l-1.9-5.4L4.5 10l5.6-1.6L12 3zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.3-2.9 7.6-7 9.3-4.1-1.7-7-5-7-9.3V5.6L12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2.1 2.1L15.2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.6 10.8c.6.5.9 1.2.9 2v.7h5.4v-.7c0-.8.3-1.5.9-2A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
   <div class="app">
@@ -43,6 +48,7 @@
           <svg><use href="#i-x"/></svg>
         </button>
       </div>
+      <div class="brand-rule" aria-hidden="true"><span></span></div>
 
       <button class="btn-new" id="newChat" type="button">
         <svg><use href="#i-plus"/></svg>
@@ -75,8 +81,8 @@
           <svg><use href="#i-menu"/></svg>
         </button>
         <div class="title-wrap">
+          <span class="title-eyebrow">Conversation</span>
           <h1 id="chatTitle">New conversation</h1>
-          <p class="subtitle"><span class="dot"></span> Runs entirely on this computer</p>
         </div>
         <div class="top-actions">
           <button class="icon-btn" id="renameBtn" type="button" title="Rename conversation" aria-label="Rename conversation">
@@ -90,30 +96,37 @@
 
       <section class="chat" id="chat" aria-live="polite">
         <div class="empty" id="emptyState">
-          <div class="empty-mark">
+          <div class="empty-mark" aria-hidden="true">
             <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+            <span class="diamond"></span>
             <svg class="empty-logo"><use href="#i-logo"/></svg>
           </div>
-          <h2>What should we look into?</h2>
-          <p class="empty-sub">A small AI that lives on this machine. Your chats, notes and files never leave the computer.</p>
+          <div class="empty-eyebrow"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Private by design</span></div>
+          <h2>What shall we explore?</h2>
+          <p class="empty-sub">A quiet, capable AI that lives on this machine. Your conversations, notes and files stay exactly where they belong — with you.</p>
           <div class="suggestions" id="suggestions">
-            <button class="sugg" data-prompt="Explain what a local language model is, like I'm new to it.">
-              <span class="sugg-icon"><svg><use href="#i-spark"/></svg></span>
-              <span><strong>Explain a local LLM</strong><small>Plain-language primer</small></span>
+            <button class="sugg" type="button" data-prompt="Explain what a local language model is, like I'm new to it.">
+              <span class="sugg-icon"><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
+              <span class="sugg-text"><strong>Explain a local LLM</strong><small>Plain-language primer</small></span>
+              <svg class="sugg-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
-            <button class="sugg" data-prompt="Write a short, friendly Python script that renames every file in a folder to snake_case.">
-              <span class="sugg-icon"><svg><use href="#i-doc"/></svg></span>
-              <span><strong>Write a Python script</strong><small>Rename files to snake_case</small></span>
+            <button class="sugg" type="button" data-prompt="Write a short, friendly Python script that renames every file in a folder to snake_case.">
+              <span class="sugg-icon"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+              <span class="sugg-text"><strong>Write a Python script</strong><small>Rename files to snake_case</small></span>
+              <svg class="sugg-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
-            <button class="sugg" data-prompt="Summarize what you can do with /clear, /remember, /add and /sources.">
-              <span class="sugg-icon"><svg><use href="#i-globe"/></svg></span>
-              <span><strong>Learn the commands</strong><small>/add, /remember, /sources</small></span>
+            <button class="sugg" type="button" data-prompt="Summarize what you can do with /clear, /remember, /add and /sources.">
+              <span class="sugg-icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span class="sugg-text"><strong>Learn the commands</strong><small>/add, /remember, /sources</small></span>
+              <svg class="sugg-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
-            <button class="sugg" data-prompt="Give me three creative ideas for a weekend project I can build at home.">
-              <span class="sugg-icon"><svg><use href="#i-arrow"/></svg></span>
-              <span><strong>Brainstorm a project</strong><small>Weekend-sized ideas</small></span>
+            <button class="sugg" type="button" data-prompt="Give me three creative ideas for a weekend project I can build at home.">
+              <span class="sugg-icon"><svg aria-hidden="true"><use href="#i-bulb"/></svg></span>
+              <span class="sugg-text"><strong>Brainstorm a project</strong><small>Weekend-sized ideas</small></span>
+              <svg class="sugg-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
           </div>
+          <p class="empty-foot"><span class="dot" aria-hidden="true"></span>Runs entirely on this computer — no accounts, no cloud.</p>
         </div>
         <div class="messages" id="messages"></div>
       </section>
