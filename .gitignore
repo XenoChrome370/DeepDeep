@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Local data: conversations, user facts, retrieval index and private documents
+data/deepdeep.db
+data/deepdeep.db-shm
+data/deepdeep.db-wal
+data/index.json
+data/docs/*
+!data/docs/.gitkeep
+
+# macOS
+.DS_Store
+
+# Build / distribution artifacts
+dist/
+build/
+*.zip
+*.dmg
+
+# Local model cache
+.cache/
+models/
