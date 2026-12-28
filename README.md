@@ -63,7 +63,9 @@ weather, prices, "latest", recommendations, comparisons…) search Bing and fetc
 readable page text before answering, adding inline `[1]`, `[2]` citations and a
 `Sources` section with the original URLs. `/web your question` forces a lookup.
 If Bing is unreachable, automatic web search is disabled and local chat keeps
-working.
+working. Results that don't share any meaningful term with the question are
+discarded, and when Bing returns nothing usable DeepDeep falls back to
+DuckDuckGo's instant answers and the Wikipedia search API.
 
 ## Add your own knowledge
 

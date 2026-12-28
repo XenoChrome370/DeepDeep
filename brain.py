@@ -89,15 +89,15 @@ class DeepDeepBrain:
         try:
             model = AutoModelForCausalLM.from_pretrained(
                 source,
-                torch_dtype=dtype,
+                dtype=dtype,
                 low_cpu_mem_usage=True,
                 local_files_only=not allow,
             )
         except TypeError:
-            # transformers 5.x renamed the kwarg to `dtype`.
+            # older transformers releases only know the `torch_dtype` name
             model = AutoModelForCausalLM.from_pretrained(
                 source,
-                dtype=dtype,
+                torch_dtype=dtype,
                 low_cpu_mem_usage=True,
                 local_files_only=not allow,
             )

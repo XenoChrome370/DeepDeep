@@ -75,9 +75,26 @@ class ParserTests(unittest.TestCase):
         )
         parser = _BingParser()
         parser.feed(html)
-        self.assertEqual([r.url for r in parser.results], ["https://example.com/a", "https://example.com/b"])
-        self.assertEqual(parser.results[0].title, "Title A")
-        self.assertIn("First snippet.", parser.results[0].snippet)
+        results = parser.finish()
+        self.assertEqual([r.url for r in results], ["https://example.com/a", "https://example.com/b"])
+        self.assertEqual(results[0].title, "Title A")
+        self.assertIn("First snippet.", results[0].snippet)
+
+    def test_bing_redirect_urls_are_decoded(self):
+        from websearch import _decode_bing_url
+        import base64
+
+        encoded = base64.urlsafe_b64encode(b"https://docs.python.org/3/").decode().rstrip("=")
+        href = f"https://www.bing.com/ck/a?!&&p=abc&u=a1{encoded}&ntb=1"
+        self.assertEqual(_decode_bing_url(href), "https://docs.python.org/3/")
+
+    def test_relevance_rejects_unrelated_results(self):
+        from websearch import SearchResult, _is_relevant
+
+        good = SearchResult("Python 3.13 release notes", "https://python.org", "What's new")
+        bad = SearchResult("Unrelated spam", "https://spam.example", "Buy cheap things")
+        self.assertTrue(_is_relevant(good, "python 3.13 release notes"))
+        self.assertFalse(_is_relevant(bad, "python 3.13 release notes"))
 
     def test_readable_text_skips_scripts(self):
         parser = _TextParser()
