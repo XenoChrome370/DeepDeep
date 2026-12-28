@@ -1,5 +1,5 @@
 torch>=2.2
-transformers>=4.45
+transformers>=4.45,<5
 huggingface-hub>=0.24
 colorama>=0.4.6
 Markdown>=3.7

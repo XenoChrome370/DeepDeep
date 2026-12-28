@@ -86,12 +86,21 @@ class DeepDeepBrain:
             dtype = torch.float16
         else:
             dtype = torch.float16
-        model = AutoModelForCausalLM.from_pretrained(
-            source,
-            torch_dtype=dtype,
-            low_cpu_mem_usage=True,
-            local_files_only=not allow,
-        )
+        try:
+            model = AutoModelForCausalLM.from_pretrained(
+                source,
+                torch_dtype=dtype,
+                low_cpu_mem_usage=True,
+                local_files_only=not allow,
+            )
+        except TypeError:
+            # transformers 5.x renamed the kwarg to `dtype`.
+            model = AutoModelForCausalLM.from_pretrained(
+                source,
+                dtype=dtype,
+                low_cpu_mem_usage=True,
+                local_files_only=not allow,
+            )
         model.to(self.device)
         model.eval()
         self.tokenizer = tokenizer
